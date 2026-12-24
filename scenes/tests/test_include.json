@@ -8,7 +8,7 @@
     "aoSamples": 80,
     "aoMaxDist": 40.0
   },
-  "include": "scene_part1.json",
+  "include": "scenes/tests/scene_part1.json",
   "primitives": {
     "spheres": [
       {
