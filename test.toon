@@ -1,0 +1,28 @@
+
+TOON {
+  CAMERA {
+    RESOLUTION ( WIDTH 1920 HEIGHT 1080 );
+    POSITION ( X 0 Y -100 Z 20 );
+    ROTATION ( X 0 Y 0 Z 0 );
+    FIELD_OF_VIEW 72.0;
+  }
+
+  PRIMITIVES {
+    SPHERES (
+      SPHERE { X 60 Y 5 Z 40 R 25; COLOR { R 255 G 64 B 64; }; },
+      SPHERE { X -40 Y 20 Z -10 R 35; COLOR { R 64 G 255 B 64; }; }
+    );
+    PLANES (
+      PLANE { AXIS "Z"; POSITION -20; COLOR { R 64 G 64 B 255; }; }
+    );
+  }
+
+  LIGHTS {
+    AMBIENT 0.4;
+    DIFFUSE 0.6;
+    POINTS (
+      POINT { X 400 Y 100 Z 500; }
+    );
+    DIRECTIONALS ();
+  }
+}

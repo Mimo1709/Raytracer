@@ -1,0 +1,38 @@
+# Binaries
+raytracer
+*.o
+*.a
+*.so
+*.out
+
+# Plugins compiled
+plugins/**/*.so
+bonus/plugins/**/*.so
+
+# Build directories
+build/
+obj/
+.cache/
+
+# PPM outputs
+screenshots/*.ppm
+*.ppm
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Valgrind
+vgcore.*
+
+# Logs
+*.log
+
+# Temp
+bonus/
+
+*.png

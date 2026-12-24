@@ -1,0 +1,24 @@
+{
+  "camera": {
+    "resolution": { "width": 1920, "height": 1080 },
+    "position": { "x": -100, "y": -100, "z": 100 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 120.0,
+    "ambientOcclusion": true,
+    "aoSamples": 8,
+    "aoMaxDist": 5.0
+  },
+  "primitives": {
+    "spheres": [
+      { "x": 0, "y": 0, "z": 60, "r": 40, "color": { "r": 200, "g": 200, "b": 200 }, "texture": "darumacho.png" }
+    ]
+  },
+  "lights": {
+    "ambient": 0.45,
+    "diffuse": 0.85,
+    "point": [
+      { "x": -300, "y": 300, "z": 500, "intensity": 2.0, "color": { "r": 255, "g": 255, "b": 255 } }
+    ],
+    "directional": []
+  }
+}

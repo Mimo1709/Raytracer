@@ -1,0 +1,28 @@
+{
+  "camera": {
+    "resolution": { "width": 1920, "height": 1080 },
+    "position": { "x": 0, "y": 100, "z": 200 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 120.0
+  },
+  "primitives": {
+    "spheres": [],
+    "planes": [
+      { "axis": "Z", "position": -30, "color": { "r": 100, "g": 100, "b": 100 } }
+    ],
+    "models": [
+      { "filepath": "models/cube.obj", "x": -50, "y": 0, "z": 0, "scale": 5, "color": { "r": 255, "g": 100, "b": 0 } },
+      { "filepath": "models/pyramid.obj", "x": 50, "y": 0, "z": 0, "color": { "r": 0, "g": 100, "b": 255 } }
+    ],
+    "cylinders": [],
+    "cones": []
+  },
+  "lights": {
+    "ambient": 0.5,
+    "diffuse": 0.5,
+    "point": [
+      { "x": 0, "y": 200, "z": 200, "intensity": 2.5, "color": { "r": 255, "g": 255, "b": 255 } }
+    ],
+    "directional": []
+  }
+}

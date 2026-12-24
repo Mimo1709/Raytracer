@@ -1,0 +1,28 @@
+{
+  "camera": {
+    "resolution": { "width": 800, "height": 600 },
+    "position": { "x": -500, "y": -500, "z": 350 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 60.0,
+    "antialiasing": 32,
+    "adaptive": true
+  },
+  "skybox": {
+    "filepath": "SKY.jpg"
+  },
+  "primitives": {
+    "spheres": [
+      { "x": 0,    "y": 50,  "z": 60,  "r": 60, "color": { "r": 220, "g": 60,  "b": 60  } }
+    ],
+    "planes": [
+      { "axis": "Z", "position": 0, "color": { "r": 200, "g": 200, "b": 200 } }
+    ]
+  },
+  "lights": {
+    "ambient": 0.45,
+    "diffuse": 0.85,
+    "point": [
+      { "x": -300, "y": -300, "z": 500, "intensity": 1.0, "color": { "r": 255, "g": 255, "b": 255 } }
+    ]
+  }
+}

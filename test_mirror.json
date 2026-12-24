@@ -1,0 +1,98 @@
+{
+  "camera": {
+    "resolution": { "width": 1280, "height": 720 },
+    "position": { "x": -200, "y": -150, "z": 80 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 55.0,
+    "ambientOcclusion": true,
+    "aoSamples": 48,
+    "aoMaxDist": 40.0
+  },
+  "primitives": {
+    "spheres": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 40,
+        "r": 40,
+        "color": { "r": 220, "g": 220, "b": 220 },
+        "texture": "reflection"
+      },
+      {
+        "x": 100,
+        "y": 50,
+        "z": 35,
+        "r": 30,
+        "color": { "r": 255, "g": 100, "b": 100 },
+        "texture": "reflection"
+      },
+      {
+        "x": -100,
+        "y": 80,
+        "z": 25,
+        "r": 25,
+        "color": { "r": 100, "g": 150, "b": 255 },
+        "texture": "reflection"
+      }
+    ],
+    "planes": [
+      {
+        "axis": "Z",
+        "position": 0,
+        "color": { "r": 80, "g": 80, "b": 80 },
+        "texture": "reflection"
+      }
+    ],
+    "cylinders": [
+      {
+        "x": 60,
+        "y": -80,
+        "z": 0,
+        "r": 18,
+        "height": 70,
+        "rotation": { "x": 0, "y": 0, "z": 0 },
+        "color": { "r": 200, "g": 200, "b": 200 },
+        "texture": "reflection"
+      }
+    ],
+    "cones": [
+      {
+        "x": -70,
+        "y": -60,
+        "z": 0,
+        "angle": 0.5,
+        "height": 75,
+        "color": { "r": 180, "g": 180, "b": 180 },
+        "texture": "reflection"
+      }
+    ],
+    "triangles": []
+  },
+  "lights": {
+    "ambient": 0.12,
+    "diffuse": 0.75,
+    "point": [
+      {
+        "x": -250,
+        "y": 200,
+        "z": 150,
+        "intensity": 1.3,
+        "color": { "r": 255, "g": 150, "b": 80 }
+      },
+      {
+        "x": 200,
+        "y": -200,
+        "z": 140,
+        "intensity": 1.1,
+        "color": { "r": 100, "g": 180, "b": 255 }
+      },
+      {
+        "x": 0,
+        "y": 150,
+        "z": 200,
+        "intensity": 0.8,
+        "color": { "r": 100, "g": 255, "b": 100 }
+      }
+    ]
+  }
+}

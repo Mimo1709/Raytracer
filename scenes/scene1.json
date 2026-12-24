@@ -1,0 +1,52 @@
+{
+  "camera": {
+    "resolution": { "width": 1920, "height": 1080 },
+    "position": { "x": 250, "y": -200, "z": 150 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 75.0,
+    "ambientOcclusion": false
+  },
+  "primitives": {
+    "spheres": [
+      { "x": -100, "y": -50, "z": 60, "r": 50, "color": { "r": 255, "g": 50, "b": 50 }, "texture": "normal" },
+      { "x": 0, "y": 100, "z": 80, "r": 45, "color": { "r": 50, "g": 255, "b": 50 }, "texture": "chessboard" },
+      { "x": 100, "y": -80, "z": 50, "r": 40, "color": { "r": 50, "g": 50, "b": 255 }, "texture": "normal" },
+      { "x": -80, "y": 120, "z": 40, "r": 35, "color": { "r": 255, "g": 255, "b": 50 }, "texture": "chessboard" },
+      { "x": 80, "y": 60, "z": 35, "r": 30, "color": { "r": 255, "g": 50, "b": 255 }, "texture": "normal" },
+      { "x": 0, "y": 0, "z": 100, "r": 25, "color": { "r": 50, "g": 255, "b": 255 }, "texture": "chessboard" },
+      { "x": -120, "y": -120, "z": 45, "r": 28, "color": { "r": 200, "g": 100, "b": 50 }, "texture": "normal" },
+      { "x": 120, "y": 120, "z": 55, "r": 35, "color": { "r": 100, "g": 200, "b": 100 }, "texture": "chessboard" }
+    ],
+    "planes": [
+      { "axis": "Z", "position": 0, "color": { "r": 150, "g": 150, "b": 150 }, "texture": "chessboard" }
+    ],
+    "cones": [
+      { "x": -150, "y": 0, "z": 200, "angle": 0.35, "height": 200, "rotation": { "x": 0, "y": 0, "z": 0 }, "color": { "r": 255, "g": 180, "b": 50 }, "texture": "chessboard" },
+      { "x": 150, "y": 0, "z": 180, "angle": 0.3, "height": 180, "rotation": { "x": 0, "y": 0, "z": 0 }, "color": { "r": 180, "g": 50, "b": 255 }, "texture": "normal" },
+      { "x": 0, "y": -200, "z": 150, "angle": 0.4, "height": 150, "rotation": { "x": 90, "y": 0, "z": 0 }, "color": { "r": 50, "g": 180, "b": 255 }, "texture": "chessboard" },
+      { "x": 0, "y": 200, "z": 160, "angle": 0.32, "height": 160, "rotation": { "x": 90, "y": 0, "z": 0 }, "color": { "r": 255, "g": 100, "b": 150 }, "texture": "normal" }
+    ],
+    "cylinders": [
+      { "x": -200, "y": -150, "z": 0, "r": 25, "height": 180, "rotation": { "x": 0, "y": 0, "z": 0 }, "color": { "r": 255, "g": 180, "b": 100 }, "texture": "chessboard" },
+      { "x": 200, "y": 150, "z": 0, "r": 20, "height": 200, "rotation": { "x": 0, "y": 0, "z": 0 }, "color": { "r": 100, "g": 255, "b": 180 }, "texture": "normal" },
+      { "x": -100, "y": 200, "z": 0, "r": 22, "height": 160, "rotation": { "x": 0, "y": 90, "z": 0 }, "color": { "r": 200, "g": 100, "b": 255 }, "texture": "chessboard" },
+      { "x": 100, "y": -200, "z": 0, "r": 18, "height": 140, "rotation": { "x": 0, "y": 90, "z": 0 }, "color": { "r": 100, "g": 255, "b": 100 }, "texture": "normal" }
+    ],
+    "triangles": [
+      { "ax": -200, "ay": 0, "az": 200, "bx": -100, "by": 0, "bz": 300, "cx": -150, "cy": -100, "cz": 150, "color": { "r": 255, "g": 100, "b": 100 }, "texture": "chessboard" },
+      { "ax": 200, "ay": 0, "az": 200, "bx": 100, "by": 0, "bz": 300, "cx": 150, "cy": -100, "cz": 150, "color": { "r": 100, "g": 100, "b": 255 }, "texture": "normal" },
+      { "ax": 0, "ay": -200, "az": 150, "bx": 100, "by": -150, "bz": 250, "cx": -50, "cy": -100, "cz": 200, "color": { "r": 255, "g": 255, "b": 100 }, "texture": "chessboard" },
+      { "ax": 0, "ay": 200, "az": 180, "bx": 100, "by": 150, "bz": 280, "cx": -50, "cy": 100, "cz": 230, "color": { "r": 100, "g": 255, "b": 255 }, "texture": "normal" }
+    ]
+  },
+  "lights": {
+    "ambient": 0.2,
+    "diffuse": 0.8,
+    "point": [
+      { "x": 400, "y": -300, "z": 400, "intensity": 3.0, "color": { "r": 255, "g": 255, "b": 255 } },
+      { "x": -400, "y": 300, "z": 350, "intensity": 2.5, "color": { "r": 200, "g": 200, "b": 255 } },
+      { "x": 0, "y": 0, "z": 500, "intensity": 2.0, "color": { "r": 255, "g": 200, "b": 200 } }
+    ],
+    "directional": []
+  }
+}

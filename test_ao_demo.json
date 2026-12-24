@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "resolution": { "width": 1280, "height": 720 },
+    "position": { "x": -140, "y": -70, "z": 85 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 70.0,
+    "ambientOcclusion": true,
+    "aoSamples": 96,
+    "aoMaxDist": 45.0
+  },
+  "primitives": {
+    "spheres": [
+      { "x": 0, "y": 0, "z": 36, "r": 36, "color": { "r": 255, "g": 0, "b": 0 } },
+      { "x": 58, "y": 8, "z": 30, "r": 30, "color": { "r": 170, "g": 170, "b": 170 } },
+      { "x": -40, "y": 60, "z": 18, "r": 18, "color": { "r": 120, "g": 120, "b": 120 }, "texture": "chessboard" }
+    ],
+    "planes": [
+      { "axis": "Z", "position": 0, "color": { "r": 0, "g": 180, "b": 180 }, "texture": "chessboard" }
+    ],
+    "cones": [],
+    "cylinders": [],
+    "triangles": []
+  },
+  "lights": {
+    "ambient": 0.15,
+    "diffuse": 0.85,
+    "point": [
+      { "x": -220, "y": 100, "z": 200, "intensity": 1.0, "color": { "r": 0, "g": 0, "b": 255 } }
+    ]
+}
+
+}

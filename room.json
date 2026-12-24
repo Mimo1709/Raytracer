@@ -1,0 +1,56 @@
+{
+  "camera": {
+    "resolution": { "width": 1280, "height": 720 },
+    "position": { "x": 40, "y": 20, "z": 250 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "fieldOfView": 85.0,
+    "antialiasing": 8,
+    "ambientOcclusion": true,
+    "aoSamples": 30,
+    "aoMaxDist": 20.0
+  },
+
+  "skybox": {
+    "texture": "chessboard"
+  },
+
+  "primitives": {
+    "spheres": [
+      { "x": 200, "y": 150, "z": 100, "r": 40, "color": { "r": 255, "g": 255, "b": 255 }, "texture": "reflection" },
+      { "x": 350, "y": 100, "z": 80,  "r": 30, "color": { "r": 100, "g": 150, "b": 200 } },
+      { "x": 150, "y": 300, "z": 120, "r": 25, "color": { "r": 150, "g": 200, "b": 100 } },
+      { "x": 290, "y": 220, "z": 70, "r": 28, "color": { "r": 200, "g": 100, "b": 100 } }
+    ],
+
+    "cylinders": [
+      { "x": 400, "y": 250, "z": 50, "radius": 20, "height": 100, "color": { "r": 180, "g": 100, "b": 200 } }
+    ],
+
+    "cones": [
+      { "x": 250, "y": 50, "z": 80, "angle": 30, "height": 80, "color": { "r": 200, "g": 200, "b": 100 } }
+    ],
+
+    "planes": [
+      { "axis": "X", "position": 0,   "color": { "r": 235, "g": 235, "b": 235 } },
+      { "axis": "X", "position": 500, "color": { "r": 235, "g": 235, "b": 235 } },
+      { "axis": "Y", "position": 0,   "color": { "r": 240, "g": 240, "b": 240 } },
+      { "axis": "Y", "position": 400, "color": { "r": 240, "g": 240, "b": 240 } },
+      { "axis": "Z", "position": 0,   "color": { "r": 225, "g": 225, "b": 225 } },
+      { "axis": "Z", "position": 300, "color": { "r": 225, "g": 225, "b": 225 } }
+    ],
+
+    "models": [],
+    "triangles": []
+  },
+
+  "lights": {
+    "ambient": 0.45,
+    "diffuse": 1.0,
+    "point": [
+      { "x": 250, "y": 200, "z": 280, "intensity": 2.5, "color": { "r": 255, "g": 255, "b": 255 } }
+    ],
+    "directional": [
+      { "x": 1, "y": 1, "z": -2, "intensity": 6.0, "color": { "r": 255, "g": 255, "b": 250 } }
+    ]
+  }
+}

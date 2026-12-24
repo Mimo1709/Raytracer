@@ -1,0 +1,138 @@
+{
+ "camera": {
+  "resolution": {
+   "width": 1920,
+   "height": 1080
+  },
+  "position": {
+   "x": 5.4006,
+   "y": -16.1194,
+   "z": 5.5
+  },
+  "target": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 3.0
+  },
+  "rotation": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "fieldOfView": 56,
+  "antialiasing": 3
+ },
+ "skybox": {
+  "filepath": "textures/ciels/noir.jpg"
+ },
+ "primitives": {
+  "spheres": [
+   {
+    "x": 0.0,
+    "y": -1.2,
+    "z": 4.4727,
+    "r": 2,
+    "color": {
+     "r": 235,
+     "g": 45,
+     "b": 45
+    }
+   }
+  ],
+  "cones": [
+   {
+    "x": -5.2,
+    "y": 1.5,
+    "angle": 0.62,
+    "height": 3.6,
+    "z": 3.6,
+    "rotation": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "color": {
+     "r": 50,
+     "g": 215,
+     "b": 60
+    }
+   },
+   {
+    "x": -5.2,
+    "y": 1.5,
+    "angle": 0.62,
+    "height": 3.6,
+    "z": 3.6,
+    "rotation": {
+     "x": 180.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "color": {
+     "r": 50,
+     "g": 215,
+     "b": 60
+    }
+   }
+  ],
+  "cylinders": [
+   {
+    "x": 5.2,
+    "y": 1.5,
+    "z": 0,
+    "r": 1.7,
+    "height": 7.2,
+    "rotation": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "color": {
+     "r": 60,
+     "g": 70,
+     "b": 240
+    }
+   }
+  ],
+  "planes": [
+   {
+    "axis": "Z",
+    "position": 0,
+    "color": {
+     "r": 150,
+     "g": 150,
+     "b": 155
+    }
+   }
+  ]
+ },
+ "lights": {
+  "ambient": 0.25,
+  "diffuse": 0.85,
+  "point": [
+   {
+    "x": -9.0,
+    "y": -14.0,
+    "z": 15.0,
+    "intensity": 1.0,
+    "color": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    }
+   },
+   {
+    "x": 14.0,
+    "y": -6.0,
+    "z": 9.0,
+    "intensity": 0.35,
+    "color": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    }
+   }
+  ],
+  "directional": []
+ }
+}

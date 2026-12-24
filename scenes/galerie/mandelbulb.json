@@ -1,0 +1,84 @@
+{
+ "camera": {
+  "resolution": {
+   "width": 1920,
+   "height": 1080
+  },
+  "position": {
+   "x": 0,
+   "y": -3.3,
+   "z": 0
+  },
+  "rotation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "fieldOfView": 66,
+  "antialiasing": 3,
+  "adaptive": true,
+  "ambientOcclusion": true,
+  "aoSamples": 25,
+  "aoMaxDist": 0.4
+ },
+ "skybox": {
+  "filepath": "textures/ciels/nuit.jpg"
+ },
+ "primitives": {
+  "fractals": [
+   {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "scale": 1,
+    "power": 8,
+    "iterations": 7,
+    "color": {
+     "r": 242,
+     "g": 196,
+     "b": 160
+    }
+   }
+  ]
+ },
+ "lights": {
+  "ambient": 0.18,
+  "diffuse": 1.0,
+  "point": [
+   {
+    "x": -4,
+    "y": -4,
+    "z": 4,
+    "intensity": 0.95,
+    "color": {
+     "r": 255,
+     "g": 208,
+     "b": 160
+    }
+   },
+   {
+    "x": 5,
+    "y": -2,
+    "z": -1,
+    "intensity": 0.9,
+    "color": {
+     "r": 74,
+     "g": 92,
+     "b": 255
+    }
+   },
+   {
+    "x": 1,
+    "y": 2,
+    "z": 5,
+    "intensity": 0.8,
+    "color": {
+     "r": 255,
+     "g": 77,
+     "b": 158
+    }
+   }
+  ],
+  "directional": []
+ }
+}
