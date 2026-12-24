@@ -1,96 +1,98 @@
 # 🔮 Raytracer
 
-**Un moteur de rendu 3D en C++20 qui fabrique des images en suivant le trajet de la lumière.**
+🇬🇧 English · [🇫🇷 Version française](README.fr.md)
 
-![Une sphère, un cône et un cylindre](screenshots/formes.gif)
+**A 3D rendering engine in C++20 that creates images by following the path of light.**
 
-On décrit une scène dans un fichier : des objets, des lumières, une caméra. Le moteur calcule l'image pixel par pixel, avec ses ombres et ses reflets. Aucun moteur 3D existant : toutes les mathématiques sont écrites à la main.
+![A sphere, a cone and a cylinder](screenshots/formes.gif)
 
-`C++20` `Programmation orientée objet` `SFML` `Plugins` `Multithreading` `Mathématiques 3D`
+You describe a scene in a file: objects, lights, a camera. The engine computes the image pixel by pixel, with its shadows and reflections. No existing 3D engine: all the maths is written by hand.
 
-**Sommaire :** [Galerie](#galerie) · [Le projet](#le-projet) · [Technologies](#technologies) · [Comment ça marche](#comment-ça-marche) · [Ce qu'il sait faire](#ce-quil-sait-faire) · [Ce qu'on a appris](#ce-quon-a-appris) · [Utiliser le projet](#utiliser-le-projet)
+`C++20` `Object-oriented programming` `SFML` `Plugins` `Multithreading` `3D maths`
 
-## Galerie
+**Contents:** [Gallery](#gallery) · [The project](#the-project) · [Technologies](#technologies) · [How it works](#how-it-works) · [Features](#features) · [What we learned](#what-we-learned) · [Usage](#usage)
 
-Toutes ces images sortent du moteur. Les scènes sont dans `scenes/galerie/`.
+## Gallery
 
-![Travelling entre les colonnes d'un temple au couchant](screenshots/temple.gif)
+All these images come out of the engine. The scenes are in `scenes/galerie/`.
+
+![Moving between the columns of a temple at sunset](screenshots/temple.gif)
 
 | | |
 |---|---|
-| ![Traversée d'une grille de cylindres](screenshots/grille.gif) | ![Spirale de sphères autour d'une colonne](screenshots/spirale.gif) |
-| ![Double hélice](screenshots/double_helice.gif) | ![Tour de caméra autour d'un flocon de sphères](screenshots/tour_de_camera.gif) |
-| ![Mandelbulb, une fractale 3D](screenshots/mandelbulb.jpg) | ![Flocon de sphères](screenshots/flocon_de_spheres.jpg) |
+| ![Flying through a grid of cylinders](screenshots/grille.gif) | ![Spiral of spheres around a column](screenshots/spirale.gif) |
+| ![Double helix](screenshots/double_helice.gif) | ![Camera orbiting a snowflake of spheres](screenshots/tour_de_camera.gif) |
+| ![Mandelbulb, a 3D fractal](screenshots/mandelbulb.jpg) | ![Snowflake of spheres](screenshots/flocon_de_spheres.jpg) |
 
-## Le projet
+## The project
 
-Le lancer de rayons (*ray tracing*) est la technique derrière les images de synthèse du cinéma, et de plus en plus celle des jeux vidéo. L'idée est de reproduire la façon dont on voit : la lumière touche les objets, puis arrive à l'œil. Comme presque toute la lumière se perd en route, on fait le chemin à l'envers, en partant de l'œil.
+Ray tracing is the technique behind the computer-generated images in films, and more and more behind those in video games. The idea is to copy the way we see: light hits objects, then reaches the eye. Since almost all of that light gets lost on the way, we follow the path backwards, starting from the eye.
 
-Le but du projet était double :
+The project had two goals:
 
-1. **Comprendre comment naît une image 3D**, en écrivant nous-mêmes la géométrie, la lumière et les ombres.
-2. **Construire un programme qui peut grandir.** Ajouter une forme ou une lumière ne doit pas obliger à réécrire le moteur. C'est pour ça que chacune est un plugin, chargé au lancement.
+1. **Understand how a 3D image is born**, by writing the geometry, the light and the shadows ourselves.
+2. **Build a program that can grow.** Adding a shape or a light should not mean rewriting the engine. That is why each of them is a plugin, loaded at run time.
 
-Le projet a été réalisé en équipe de 4, pendant mes études à EPITECH, en avril et mai 2026.
+The project was built by a team of 4 during my studies at EPITECH, in April and May 2026. My teammates preferred not to be named.
 
 ## Technologies
 
-| Outil | À quoi il sert |
+| Tool | What it is for |
 |---|---|
-| **C++20** | Tout le moteur, environ 6 000 lignes |
-| **SFML 2** | Ouvrir la fenêtre, lire et enregistrer les images |
-| **Bibliothèques dynamiques** (`dlopen`) | Charger les formes et les lumières sous forme de plugins |
-| **`std::thread`** | Répartir l'image entre les cœurs du processeur |
-| **JSON** | Décrire les scènes, avec un lecteur écrit pour le projet |
-| **Make** | Compiler le moteur et ses plugins |
+| **C++20** | The whole engine, about 6,000 lines |
+| **SFML 2** | Opening the window, reading and saving images |
+| **Dynamic libraries** (`dlopen`) | Loading shapes and lights as plugins |
+| **`std::thread`** | Splitting the image between processor cores |
+| **JSON** | Describing the scenes, with a parser written for the project |
+| **Make** | Building the engine and its plugins |
 
-## Comment ça marche
+## How it works
 
-**1. Lancer un rayon par pixel.** Il part de la caméra, traverse le pixel et file dans la scène.
+**1. Cast one ray per pixel.** It starts from the camera, goes through the pixel and flies into the scene.
 
-**2. Trouver ce qu'il touche.** Chaque forme a sa propre équation. Pour une sphère, c'est une équation du second degré. Pour un triangle, l'algorithme de Möller–Trumbore. Pour la fractale, le rayon avance par petits pas jusqu'à frôler la surface.
+**2. Find what it hits.** Each shape has its own equation. For a sphere, it is a quadratic equation. For a triangle, the Möller–Trumbore algorithm. For the fractal, the ray moves forward in small steps until it brushes the surface.
 
-**3. Calculer la lumière.** Depuis le point touché, un nouveau rayon part vers chaque lampe. S'il rencontre un objet, le point est à l'ombre. Sinon, le modèle de Phong donne la couleur et le petit reflet brillant.
+**3. Compute the light.** From the point that was hit, a new ray goes towards each lamp. If it meets an object, the point is in shadow. If not, the Phong model gives the colour and the small bright highlight.
 
-**4. Suivre les reflets.** Sur un miroir, le rayon rebondit et tout recommence, jusqu'à trois fois.
+**4. Follow the reflections.** On a mirror, the ray bounces and everything starts again, up to three times.
 
-**5. Lisser les bords.** On lance plusieurs rayons par pixel et on fait la moyenne. En mode adaptatif, seuls les pixels qui en ont besoin en reçoivent davantage.
+**5. Smooth the edges.** Several rays are cast per pixel and averaged. In adaptive mode, only the pixels that need it get more.
 
-### Pourquoi c'est rapide
+### Why it is fast
 
-Tester chaque rayon contre chaque objet devient vite interminable. Le moteur range donc les objets dans un **arbre de boîtes (BVH)** : si un rayon rate une boîte, tout son contenu est ignoré d'un coup. Résultat : sur une scène de 10 000 sphères, la même image sort **presque 3 fois plus vite** (16 s au lieu de 46 s sur 2 cœurs).
+Testing every ray against every object quickly becomes endless. So the engine sorts the objects into a **tree of boxes (BVH)**: if a ray misses a box, everything inside is skipped at once. The result: on a scene with 10,000 spheres, the same image comes out **almost 3 times faster** (16 s instead of 46 s on 2 cores).
 
-L'image est aussi découpée en bandes, calculées en même temps par tous les cœurs.
+The image is also cut into strips, computed at the same time by all the cores.
 
-### Comment il s'étend
+### How it extends
 
-Le moteur ne connaît que des interfaces : `IPrimitive` pour les formes, `ILight` pour les lumières, `ITexture` pour les matières. Des *factories* créent les objets. Chaque forme et chaque lumière est compilée dans son propre fichier `.so`, chargé pendant l'exécution.
+The engine only knows interfaces: `IPrimitive` for shapes, `ILight` for lights, `ITexture` for materials. Factories create the objects. Each shape and each light is compiled into its own `.so` file, loaded while the program runs.
 
-## Ce qu'il sait faire
+## Features
 
-- **Des formes** : sphères, plans, cônes, cylindres, triangles, une fractale 3D (Mandelbulb) et des modèles `.obj`
-- **Des lumières** : ambiante, directionnelles et ponctuelles, avec ombres portées
-- **Une occlusion ambiante**, qui assombrit les creux et les coins pour plus de réalisme
-- **Des matières** : miroir, damier, ou n'importe quelle image
-- **Des ciels panoramiques** autour de la scène
-- **Un rechargement automatique** : on modifie le fichier de la scène, l'image se recalcule toute seule
-- **Des scènes réutilisables** : une scène peut en inclure une autre
+- **Shapes**: spheres, planes, cones, cylinders, triangles, a 3D fractal (Mandelbulb) and `.obj` models
+- **Lights**: ambient, directional and point lights, with cast shadows
+- **Ambient occlusion**, which darkens creases and corners for more realism
+- **Materials**: mirror, chessboard, or any image
+- **Panoramic skies** around the scene
+- **Automatic reload**: edit the scene file and the image is computed again by itself
+- **Reusable scenes**: a scene can include another one
 
-## Ce qu'on a appris
+## What we learned
 
-**Les maths prennent un autre sens quand on les voit.** Produits scalaires, vecteurs, équations du second degré : une erreur de signe, et l'ombre part du mauvais côté.
+**Maths feels different when you can see it.** Dot products, vectors, quadratic equations: one wrong sign, and the shadow falls on the wrong side.
 
-**Une bonne architecture se sent quand on ajoute quelque chose.** Avec des interfaces et des plugins, une nouvelle forme a son dossier et ses calculs, sans toucher à ceux des autres. C'est ce qui permet de travailler à quatre sur le même moteur.
+**You feel a good architecture when you add something.** With interfaces and plugins, a new shape has its own folder and its own calculations, without touching anyone else's. That is what lets four people work on the same engine.
 
-**Le bon algorithme passe avant les petites optimisations.** Le BVH évite des calculs, là où tout le reste ne fait que les accélérer.
+**The right algorithm comes before small optimisations.** The BVH avoids calculations, while everything else only speeds them up.
 
-**Le parallélisme demande de la rigueur.** Chaque thread a sa bande d'image et son propre générateur de nombres aléatoires, pour ne jamais gêner les autres.
+**Parallelism takes discipline.** Each thread has its own strip of the image and its own random number generator, so that none gets in another's way.
 
-## Utiliser le projet
+## Usage
 
-### Installer
+### Install
 
-Sous Linux (Ubuntu / Debian), avec SFML 2 :
+On Linux (Ubuntu / Debian), with SFML 2:
 
 ```sh
 sudo apt install g++ make libsfml-dev
@@ -99,18 +101,18 @@ cd Raytracer
 make
 ```
 
-### Rendre une image
+### Render an image
 
 ```sh
-./raytracer scenes/galerie/formes.json               # affiche le rendu dans une fenêtre
-./raytracer scenes/galerie/formes.json --headless    # sans fenêtre
+./raytracer scenes/galerie/formes.json               # shows the render in a window
+./raytracer scenes/galerie/formes.json --headless    # no window
 ```
 
-L'image finale est enregistrée dans `output.png`. Lancez les commandes depuis la racine du projet.
+The final image is saved to `output.png`. Run the commands from the root of the project.
 
-### Créer sa propre scène
+### Create your own scene
 
-Une scène est un fichier JSON :
+A scene is a JSON file:
 
 ```json
 {
@@ -138,23 +140,23 @@ Une scène est un fichier JSON :
 }
 ```
 
-| Réglage | Effet |
+| Setting | Effect |
 |---|---|
-| `target` | Le point que la caméra regarde. Sans lui, elle vise le centre de la scène |
-| `antialiasing` | `3` lance 3 × 3 rayons par pixel : plus net, mais plus lent |
-| `texture` | Sur un objet : `"reflection"` (miroir), `"chessboard"` (damier) ou le chemin d'une image |
+| `target` | The point the camera looks at. Without it, it aims at the centre of the scene |
+| `antialiasing` | `3` casts 3 × 3 rays per pixel: sharper, but slower |
+| `texture` | On an object: `"reflection"` (mirror), `"chessboard"` or the path to an image |
 
-Laissez la fenêtre ouverte et modifiez le fichier : le rendu se met à jour à chaque sauvegarde.
+Leave the window open and edit the file: the render updates each time you save.
 
-## S'y retrouver dans le code
+## Finding your way around the code
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
-| `src/`, `include/` | Le moteur : caméra, rayons, rendu, BVH, lecture des scènes |
-| `plugins/` | Les formes |
-| `lights/` | Les lumières |
-| `textures/` | Les matières, les images et les ciels |
-| `models/` | Des modèles 3D `.obj` |
-| `scenes/galerie/` | Les scènes de la galerie |
-| `scenes/tests/` | Les scènes de test |
-| `docs/` | Des notes sur les factories et les textures |
+| `src/`, `include/` | The engine: camera, rays, rendering, BVH, scene loading |
+| `plugins/` | The shapes |
+| `lights/` | The lights |
+| `textures/` | Materials, images and skies |
+| `models/` | `.obj` 3D models |
+| `scenes/galerie/` | The gallery scenes |
+| `scenes/tests/` | The test scenes |
+| `docs/` | Notes on the factories and the textures (in French) |
